@@ -1,26 +1,195 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Color palette: industrial electrical ── */
+  --color-ink: #0c0e12;
+  --color-ink-soft: #14171d;
+  --color-ink-raised: #1b1f27;
+  --color-slate: #2a2f3a;
+  --color-slate-line: #333a47;
+  --color-paper: #f4f1ea;
+  --color-paper-dim: #e8e3d8;
+  --color-paper-soft: #ece8de;
+  --color-copper: #c87533;
+  --color-copper-bright: #e89149;
+  --color-copper-deep: #a85f28;
+  --color-amber: #f5a623;
+  --color-amber-glow: #ffc14d;
+  --color-volt: #3dd9c4;
+  --color-volt-deep: #1ba894;
+  --color-danger: #e25555;
+  --color-muted: #8a8f99;
+  --color-muted-dim: #5d626c;
+
+  /* ── Surfaces ── */
+  --surface-base: var(--color-ink);
+  --surface-card: var(--color-ink-soft);
+  --surface-raised: var(--color-ink-raised);
+  --surface-line: var(--color-slate-line);
+  --surface-paper: var(--color-paper);
+  --surface-paper-dim: var(--color-paper-dim);
+
+  /* ── Borders ── */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-copper: rgba(200, 117, 51, 0.35);
+  --border-paper: rgba(12, 14, 18, 0.12);
+
+  /* ── Text ── */
+  --text-primary: var(--color-paper);
+  --text-secondary: #b8bcc4;
+  --text-tertiary: var(--color-muted);
+  --text-on-paper: var(--color-ink);
+  --text-on-paper-dim: #3d424c;
+  --text-accent: var(--color-copper-bright);
+  --text-volt: var(--color-volt);
+
+  /* ── Spacing rhythm ── */
+  --space-xs: 0.375rem;
+  --space-sm: 0.625rem;
+  --space-md: 1rem;
+  --space-lg: 1.75rem;
+  --space-xl: 3rem;
+  --space-2xl: 5rem;
+
+  /* ── Radius scale ── */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* ── Font families ── */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Courier New", monospace;
+
+  /* ── Shadows ── */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-raised: 0 2px 8px rgba(0, 0, 0, 0.5), 0 16px 40px rgba(0, 0, 0, 0.25);
+  --shadow-copper: 0 0 0 1px var(--border-copper), 0 8px 28px rgba(200, 117, 51, 0.18);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-ink-raised: var(--color-ink-raised);
+  --color-slate: var(--color-slate);
+  --color-slate-line: var(--color-slate-line);
+  --color-paper: var(--color-paper);
+  --color-paper-dim: var(--color-paper-dim);
+  --color-copper: var(--color-copper);
+  --color-copper-bright: var(--color-copper-bright);
+  --color-copper-deep: var(--color-copper-deep);
+  --color-amber: var(--color-amber);
+  --color-amber-glow: var(--color-amber-glow);
+  --color-volt: var(--color-volt);
+  --color-volt-deep: var(--color-volt-deep);
+  --color-danger: var(--color-danger);
+  --color-muted: var(--color-muted);
+  --color-muted-dim: var(--color-muted-dim);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--surface-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200, 117, 51, 0.08), transparent),
+    linear-gradient(180deg, var(--color-ink) 0%, var(--color-ink-soft) 100%);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--color-copper);
+  color: var(--color-ink);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate);
+  border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-line);
+}
+
+/* ── Utility: blueprint grid backdrop ── */
+.bp-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Utility: copper accent line ── */
+.copper-rule {
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-copper), var(--color-copper-bright), transparent);
+}
+
+/* ── Utility: volt pulse dot ── */
+.volt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-volt);
+  box-shadow: 0 0 8px var(--color-volt);
+  animation: voltPulse 2s ease-in-out infinite;
+}
+
+@keyframes voltPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── Print styles for A4 devis ── */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
